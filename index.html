@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экзамен 6В01508 — Математика-Физика</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #050a12;
+    --bg-mid: #080f1a;
+    --bg-card: #0d1625;
+    --bg-card2: #101c2e;
+    --neon-cyan: #00f5ff;
+    --neon-violet: #bf00ff;
+    --neon-green: #00ff88;
+    --neon-pink: #ff0090;
+    --neon-yellow: #ffe600;
+    --text-main: #d8eaff;
+    --text-dim: #7a9bbf;
+    --text-bright: #ffffff;
+    --border-glow: rgba(0,245,255,0.18);
+    --sidebar-width: 300px;
+    --sidebar-collapsed: 0px;
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    --font-body: 'Exo 2', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-deep);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 10% 0%, rgba(0,245,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(191,0,255,0.06) 0%, transparent 60%);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.3); border-radius: 10px; }
+
+  /* ── LAYOUT ── */
+  #app { display: flex; min-height: 100vh; position: relative; }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: linear-gradient(180deg, #07111e 0%, #060e18 100%);
+    border-right: 1px solid var(--border-glow);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    transition: min-width var(--transition), width var(--transition), border-color var(--transition);
+    box-shadow: 4px 0 30px rgba(0,245,255,0.06);
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  #sidebar.collapsed {
+    width: 44px;
+    min-width: 44px;
+    border-color: transparent;
+  }
+
+  #sidebar-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border-glow);
+    gap: 10px;
+    user-select: none;
+    background: transparent;
+    transition: background var(--transition);
+    flex-shrink: 0;
+  }
+  #sidebar-toggle:hover { background: rgba(0,245,255,0.05); }
+
+  #sidebar-toggle-icon {
+    width: 18px;
+    height: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    transition: transform var(--transition);
+  }
+  #sidebar-toggle-icon span {
+    display: block;
+    height: 2px;
+    background: var(--neon-cyan);
+    border-radius: 2px;
+    transition: all var(--transition);
+    box-shadow: 0 0 6px var(--neon-cyan);
+  }
+
+  #sidebar.collapsed #sidebar-toggle-icon { transform: rotate(180deg); }
+
+  #sidebar-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity var(--transition);
+  }
+  #sidebar.collapsed #sidebar-label { opacity: 0; pointer-events: none; }
+
+  #sidebar-arrow {
+    font-size: 14px;
+    color: var(--neon-cyan);
+    flex-shrink: 0;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  #sidebar.collapsed #sidebar-arrow { opacity: 0; }
+
+  #sidebar-list {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding: 8px 0;
+  }
+  #sidebar.collapsed #sidebar-list { opacity: 0; pointer-events: none; }
+
+  .sb-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+  .sb-item:hover {
+    background: rgba(0,245,255,0.06);
+    border-left-color: var(--neon-cyan);
+  }
+  .sb-item.active {
+    background: rgba(0,245,255,0.1);
+    border-left-color: var(--neon-cyan);
+  }
+  .sb-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    min-width: 22px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .sb-title {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.45;
+    white-space: normal;
+    transition: color var(--transition);
+  }
+  .sb-item:hover .sb-title, .sb-item.active .sb-title { color: var(--text-main); }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 32px 80px;
+    overflow-x: hidden;
+    transition: padding var(--transition);
+  }
+
+  /* ── HEADER ── */
+  #header {
+    padding: 36px 0 28px;
+    border-bottom: 1px solid var(--border-glow);
+    margin-bottom: 40px;
+  }
+  .header-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--neon-violet);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--neon-violet);
+    box-shadow: 0 0 6px var(--neon-violet);
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(1.1rem, 3vw, 1.9rem);
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 30px rgba(0,245,255,0.25);
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--neon-cyan); }
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TICKET CARD ── */
+  .ticket {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    position: relative;
+  }
+  .ticket:hover {
+    border-color: rgba(0,245,255,0.35);
+    box-shadow: 0 0 40px rgba(0,245,255,0.07);
+  }
+
+  .ticket-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    background: linear-gradient(90deg, rgba(0,245,255,0.06) 0%, transparent 80%);
+    border-bottom: 1px solid var(--border-glow);
+    cursor: pointer;
+    user-select: none;
+  }
+  .ticket-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bg-deep);
+    background: var(--neon-cyan);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(0,245,255,0.5);
+  }
+  .ticket-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .ticket-chevron {
+    color: var(--neon-cyan);
+    font-size: 18px;
+    transition: transform var(--transition);
+    flex-shrink: 0;
+  }
+  .ticket.open .ticket-chevron { transform: rotate(180deg); }
+
+  .ticket-body {
+    display: none;
+    padding: 0 24px 24px;
+  }
+  .ticket.open .ticket-body { display: block; }
+
+  /* ── QUESTION BLOCKS ── */
+  .q-block {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--bg-card2);
+    border-radius: 8px;
+    border-left: 3px solid var(--neon-cyan);
+    position: relative;
+  }
+  .q-block.physics { border-left-color: var(--neon-violet); }
+  .q-block.astro { border-left-color: var(--neon-green); }
+
+  .q-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-label.math { color: var(--neon-cyan); }
+  .q-label.physics { color: var(--neon-violet); }
+  .q-label.astro { color: var(--neon-green); }
+
+  .q-question {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .q-answer {
+    font-size: 13.5px;
+    color: var(--text-main);
+    line-height: 1.8;
+  }
+  .q-answer p { margin-bottom: 10px; }
+  .q-answer p:last-child { margin-bottom: 0; }
+  .q-answer strong { color: var(--neon-cyan); font-weight: 600; }
+  .q-block.physics .q-answer strong { color: var(--neon-violet); }
+  .q-block.astro .q-answer strong { color: var(--neon-green); }
+
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,245,255,0.15);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    color: var(--neon-yellow);
+    display: block;
+    overflow-x: auto;
+    line-height: 2;
+    text-shadow: 0 0 8px rgba(255,230,0,0.4);
+  }
+  .q-block.physics .formula { color: #cc99ff; text-shadow: 0 0 8px rgba(191,0,255,0.3); }
+  .q-block.astro .formula { color: var(--neon-green); text-shadow: 0 0 8px rgba(0,255,136,0.3); }
+
+  ul.ans-list {
+    margin: 8px 0 8px 18px;
+    list-style: none;
+  }
+  ul.ans-list li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+  ul.ans-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon-cyan);
+    font-size: 11px;
+    top: 3px;
+  }
+  .q-block.physics ul.ans-list li::before { color: var(--neon-violet); }
+  .q-block.astro ul.ans-list li::before { color: var(--neon-green); }
+
+  /* ── MOBILE OVERLAY ── */
+  #overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 90;
+    backdrop-filter: blur(2px);
+  }
+  #mob-open-btn {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 110;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--neon-cyan);
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 0 20px rgba(0,245,255,0.1);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #sidebar {
+      position: fixed;
+      left: -300px;
+      top: 0;
+      height: 100%;
+      transition: left var(--transition);
+      width: var(--sidebar-width) !important;
+      min-width: var(--sidebar-width) !important;
+    }
+    #sidebar.mobile-open {
+      left: 0;
+    }
+    #sidebar-list { opacity: 1 !important; pointer-events: auto !important; }
+    #sidebar-label { opacity: 1 !important; }
+    #sidebar-arrow { opacity: 1 !important; }
+    #sidebar-toggle-icon { transform: none !important; }
+    #overlay.show { display: block; }
+    #mob-open-btn { display: flex; align-items: center; justify-content: center; }
+    #main { padding: 0 16px 60px; margin-top: 0; }
+    #header { padding-top: 68px; }
+    h1 { font-size: 1.1rem; }
+    .ticket-header { padding: 14px 16px; gap: 10px; }
+    .ticket-body { padding: 0 16px 18px; }
+    .q-block { padding: 14px; }
+    .formula { font-size: 12px; }
+  }
+  @media (min-width: 769px) {
+    #sidebar.collapsed { cursor: pointer; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- MOBILE TOGGLE -->
+  <button id="mob-open-btn" onclick="openMobileSidebar()" aria-label="Открыть меню">☰</button>
+  <div id="overlay" onclick="closeMobileSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" aria-label="Билеты">
+    <div id="sidebar-toggle" onclick="toggleSidebar()" role="button" tabindex="0" aria-label="Свернуть/развернуть">
+      <div id="sidebar-toggle-icon"><span></span><span></span><span></span></div>
+      <span id="sidebar-label">Билеты</span>
+      <span id="sidebar-arrow">‹</span>
+    </div>
+    <div id="sidebar-list" role="list"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main">
+    <header id="header">
+      <div class="header-tag">Республика Казахстан</div>
+      <h1>6В01508 — <span>Математика-Физика</span></h1>
+      <div class="header-sub">Подготовка к экзаменационным вопросам · 25 билетов</div>
+    </header>
+    <div id="tickets-container"></div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+const tickets = [
+{
+  n: 1,
+  math: "Понятие множества. Основные числовые множества. Операции над множествами.",
+  phys: "Основное уравнение молекулярно-кинетической теории. Понятие температуры. Способы измерения температуры. Распределение Больцмана. Барометрическая формула. Распределение скоростей молекул по Максвеллу.",
+  mathAns: `<p><strong>Множество</strong> — одно из основных понятий математики; совокупность объектов (элементов), объединённых по некоторому признаку. Понятие множества не определяется через другие — оно первичное (по Кантору: «Множество есть многое, мыслимое как единое»).</p>
+<p><strong>Основные числовые множества:</strong></p>
+<ul class="ans-list">
+  <li>ℕ = {1, 2, 3, …} — натуральные числа</li>
+  <li>ℤ = {…, −2, −1, 0, 1, 2, …} — целые числа</li>
+  <li>ℚ — рациональные числа (дроби p/q, где p ∈ ℤ, q ∈ ℕ)</li>
+  <li>ℝ\ℚ — иррациональные (√2, π, e и т.д.)</li>
+  <li>ℝ — вещественные числа; ℂ — комплексные числа</li>
+</ul>
+<p><strong>Включения:</strong> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ</p>
+<p><strong>Операции над множествами:</strong></p>
+<ul class="ans-list">
+  <li><strong>Объединение:</strong> A ∪ B = {x | x ∈ A или x ∈ B}</li>
+  <li><strong>Пересечение:</strong> A ∩ B = {x | x ∈ A и x ∈ B}</li>
+  <li><strong>Разность:</strong> A \\ B = {x | x ∈ A и x ∉ B}</li>
+  <li><strong>Дополнение:</strong> Ā = U \\ A (U — универсальное множество)</li>
+  <li><strong>Симметричная разность:</strong> A △ B = (A \\ B) ∪ (B \\ A)</li>
+  <li><strong>Декартово произведение:</strong> A × B = {(a, b) | a ∈ A, b ∈ B}</li>
+</ul>
+<p><strong>Законы алгебры множеств:</strong> коммутативности, ассоциативности, дистрибутивности, де Моргана: (A ∪ B)̄ = Ā ∩ B̄, (A ∩ B)̄ = Ā ∪ B̄.</p>`,
+  physAns: `<p><strong>Основное уравнение МКТ</strong> связывает давление газа с микроскопическими характеристиками молекул:</p>
+<span class="formula">p = (1/3) · n · m₀ · ⟨v²⟩ = (2/3) · n · ⟨E_k⟩</span>
+<p>где n — концентрация молекул, m₀ — масса одной молекулы, ⟨v²⟩ — средний квадрат скорости, ⟨E_k⟩ = m₀⟨v²⟩/2 — средняя кинетическая энергия молекулы.</p>
+<p><strong>Температура</strong> — мера средней кинетической энергии хаотического теплового движения молекул. Из основного уравнения и уравнения состояния идеального газа pV = νRT:
+<span class="formula">⟨E_k⟩ = (3/2) · k · T</span>
+где k = 1,38·10⁻²³ Дж/К — постоянная Больцмана, T — абсолютная температура (К).</p>
+<p><strong>Способы измерения температуры:</strong></p>
+<ul class="ans-list">
+  <li>Термометр расширения (ртутный, спиртовой): шкалы Цельсия (°C), Фаренгейта (°F)</li>
+  <li>Термоэлектрический (термопара): зависимость ЭДС от ΔT</li>
+  <li>Термометр сопротивления: R = R₀(1 + αΔT)</li>
+  <li>Оптические и радиационные пирометры (бесконтактные)</li>
+  <li>Шкала Кельвина: T(К) = T(°C) + 273,15</li>
+</ul>
+<p><strong>Распределение Больцмана</strong> — число частиц, обладающих потенциальной энергией E_p:</p>
+<span class="formula">n = n₀ · exp(−E_p / kT)</span>
+<p><strong>Барометрическая формула</strong> (частный случай — атмосферный газ в поле тяжести Земли, РК — горная местность):
+<span class="formula">p(h) = p₀ · exp(−M·g·h / R·T)</span>
+где M — молярная масса воздуха, g ≈ 9,81 м/с², h — высота.</p>
+<p><strong>Распределение Максвелла по скоростям:</strong></p>
+<span class="formula">f(v) = 4π · n · (m₀/2πkT)^(3/2) · v² · exp(−m₀v²/2kT)</span>
+<p>Характерные скорости: наиболее вероятная v_в = √(2kT/m₀), средняя ⟨v⟩ = √(8kT/πm₀), среднеквадратичная v_кв = √(3kT/m₀). Соотношение: v_в < ⟨v⟩ < v_кв.</p>`
+},
+{
+  n: 2,
+  math: "Последовательности. Предел числовой последовательности. Признаки существования предела. Основные теоремы о пределе.",
+  phys: "Реальные газы. Уравнение Ван-дер-Ваальса.",
+  mathAns: `<p><strong>Последовательность</strong> — функция f: ℕ → ℝ; значения f(n) = a_n называют членами. Обозначение: {a_n} или (a₁, a₂, a₃, …).</p>
+<p><strong>Предел последовательности.</strong> Число A называется пределом последовательности {a_n}, если для любого ε > 0 существует N = N(ε) ∈ ℕ такое, что при всех n > N выполняется |a_n − A| < ε:</p>
+<span class="formula">lim(n→∞) a_n = A  ⟺  ∀ε>0 ∃N: ∀n>N |a_n−A| < ε</span>
+<p>Последовательность, имеющая конечный предел, называется <strong>сходящейся</strong>.</p>
+<p><strong>Признаки существования предела:</strong></p>
+<ul class="ans-list">
+  <li><strong>Теорема о монотонной ограниченной последовательности (Вейерштрасс):</strong> всякая монотонно неубывающая (невозрастающая) и ограниченная сверху (снизу) последовательность сходится.</li>
+  <li><strong>Теорема о сжатой переменной (о двух полицейских):</strong> если a_n ≤ c_n ≤ b_n и lim a_n = lim b_n = A, то lim c_n = A.</li>
+  <li><strong>Критерий Коши:</strong> {a_n} сходится ⟺ ∀ε>0 ∃N: ∀m,n>N |a_m − a_n| < ε.</li>
+</ul>
+<p><strong>Основные теоремы о пределе:</strong></p>
+<ul class="ans-list">
+  <li>Единственность: предел единственен.</li>
+  <li>Ограниченность: сходящаяся последовательность ограничена.</li>
+  <li>Арифметические операции: lim(a_n ± b_n) = A ± B; lim(a_n·b_n) = A·B; lim(a_n/b_n) = A/B (B ≠ 0).</li>
+  <li>Если a_n ≤ b_n при n > N₀ и оба предела существуют, то A ≤ B.</li>
+</ul>`,
+  physAns: `<p><strong>Реальные газы</strong> отличаются от идеального тем, что между молекулами действуют силы взаимодействия (притяжение на большом расстоянии, отталкивание на малом), а объём молекул не пренебрежимо мал.</p>
+<p><strong>Уравнение Ван-дер-Ваальса</strong> (1873) учитывает два поправочных параметра a и b:</p>
+<span class="formula">(p + a·ν²/V²) · (V − νb) = νRT</span>
+<p>Для одного моля (ν = 1):</p>
+<span class="formula">(p + a/V²) · (V − b) = RT</span>
+<ul class="ans-list">
+  <li><strong>a/V²</strong> — поправка на силы межмолекулярного притяжения (внутреннее давление): молекулы вблизи стенки тормозятся притяжением остальных, поэтому реальное давление меньше идеального.</li>
+  <li><strong>b</strong> — поправка на собственный объём молекул: суммарный объём, недоступный для движения, ≈ 4-кратному объёму всех молекул.</li>
+</ul>
+<p><strong>Изотермы Ван-дер-Ваальса:</strong> при T > T_кр — монотонный спад; при T = T_кр — кубическая с точкой перегиба (критическая точка); при T < T_кр — S-образная кривая (Максвелловская «петля»), которую заменяют горизонтальным участком (правило Максвелла) — это область фазового перехода жидкость–пар.</p>
+<p><strong>Критические параметры:</strong></p>
+<span class="formula">T_кр = 8a/(27Rb),  p_кр = a/(27b²),  V_кр = 3b</span>
+<p>Для воздуха (Казахстанский климат широко использует сжатые газы): T_кр ≈ 132 К (азот), поэтому при комнатной температуре воздух ведёт себя близко к идеальному газу.</p>`
+},
+{
+  n: 3,
+  math: "Сходящиеся последовательности, основные свойства. Критерий Коши сходимости последовательности.",
+  phys: "Жидкости. Свойства жидкостей. Поверхностное натяжение. Краевой угол. Капиллярность.",
+  mathAns: `<p><strong>Сходящаяся последовательность</strong> — последовательность, имеющая конечный предел.</p>
+<p><strong>Основные свойства:</strong></p>
+<ul class="ans-list">
+  <li><strong>Единственность предела:</strong> если {a_n} сходится, её предел единственен.</li>
+  <li><strong>Ограниченность:</strong> всякая сходящаяся последовательность ограничена: ∃M > 0: |a_n| ≤ M для всех n.</li>
+  <li><strong>Теорема о предельном переходе в неравенстве:</strong> a_n ≤ b_n ⟹ A ≤ B.</li>
+  <li><strong>Подпоследовательности:</strong> любая подпоследовательность сходящейся сходится к тому же пределу.</li>
+  <li><strong>Теорема Больцано–Вейерштрасса:</strong> из любой ограниченной последовательности можно выделить сходящуюся подпоследовательность.</li>
+</ul>
+<p><strong>Критерий Коши:</strong> Последовательность {a_n} сходится тогда и только тогда, когда она является <em>фундаментальной (последовательностью Коши)</em>:</p>
+<span class="formula">∀ε > 0 ∃N ∈ ℕ: ∀m, n > N ⇒ |a_m − a_n| < ε</span>
+<p><strong>Физический смысл:</strong> члены последовательности всё ближе друг к другу — «стягиваются» без указания самого предела. Это необходимо и достаточно для сходимости в ℝ (полнота вещественной прямой).</p>
+<p><strong>Пример применения:</strong> проверить, что a_n = 1/n фундаментальная: |1/m − 1/n| ≤ 1/m + 1/n < 2/N → 0 при N → ∞.</p>`,
+  physAns: `<p><strong>Жидкость</strong> — конденсированное (плотное) агрегатное состояние вещества, сохраняющее объём, но принимающее форму сосуда. Характерно: ближний порядок (в отличие от газа — дальнего нет).</p>
+<p><strong>Свойства жидкостей:</strong></p>
+<ul class="ans-list">
+  <li>Малая сжимаемость (плотность практически постоянна)</li>
+  <li>Текучесть: нулевое сопротивление сдвигу (идеальная) или конечная вязкость (реальная)</li>
+  <li>Изотропность механических свойств</li>
+  <li>Наличие поверхностного слоя с особыми свойствами</li>
+</ul>
+<p><strong>Поверхностное натяжение (σ)</strong> — работа по увеличению свободной поверхности жидкости на единицу площади (Дж/м²) = сила, действующая на единицу длины контура (Н/м):</p>
+<span class="formula">σ = dA / dS = F / l</span>
+<p>Физическая причина: молекулы поверхностного слоя имеют нескомпенсированное притяжение со стороны глубины → стремление уменьшить площадь поверхности.</p>
+<p><strong>Краевой угол θ</strong> — угол между плоскостью твёрдого тела и касательной к поверхности жидкости (смачивание):</p>
+<ul class="ans-list">
+  <li>θ < 90° — жидкость смачивает поверхность (вода — стекло, θ ≈ 0°)</li>
+  <li>θ > 90° — несмачивание (ртуть — стекло, θ ≈ 135°)</li>
+</ul>
+<p><strong>Условие равновесия (Юнг):</strong>
+<span class="formula">σ_тв-газ = σ_тв-жидк + σ_жидк-газ · cos θ</span></p>
+<p><strong>Капиллярность</strong> — подъём (или опускание) жидкости в тонких трубках. Высота подъёма:
+<span class="formula">h = 2σ cos θ / (ρ · g · r)</span>
+где r — радиус капилляра, ρ — плотность. В Казахстане капиллярность важна для орошения почв (капиллярный подъём грунтовых вод).</p>`
+},
+{
+  n: 4,
+  math: "Бесконечно малые и бесконечно большие величины. Сравнение бесконечно малых.",
+  phys: "Теплота, работа и внутренняя энергия. Первое начало термодинамики.",
+  mathAns: `<p><strong>Бесконечно малая (б.м.)</strong> — функция α(x), предел которой равен нулю при x → x₀ (или при x → ∞): lim α(x) = 0.</p>
+<p><strong>Бесконечно большая (б.б.)</strong> — функция f(x), для которой |f(x)| → +∞. Б.б. — это 1/(б.м.).</p>
+<p><strong>Свойства б.м.:</strong></p>
+<ul class="ans-list">
+  <li>Сумма и разность конечного числа б.м. — б.м.</li>
+  <li>Произведение б.м. на ограниченную — б.м.</li>
+  <li>Частное двух б.м. может быть б.м., б.б. или конечной.</li>
+</ul>
+<p><strong>Сравнение б.м.</strong> α и β при x → x₀:</p>
+<ul class="ans-list">
+  <li>α = o(β) — α бесконечно мала более высокого порядка: lim α/β = 0</li>
+  <li>α ~ β — эквивалентные б.м.: lim α/β = 1</li>
+  <li>lim α/β = C ≠ 0 — одного порядка малости</li>
+  <li>lim α/β = ∞ — α меньшего порядка</li>
+</ul>
+<p><strong>Порядок малости</strong> относительно β: α = O(βⁿ) → lim α/βⁿ = C ≠ 0.</p>
+<p><strong>Таблица эквивалентных б.м.</strong> при x → 0 (широко используется при вычислении пределов):</p>
+<span class="formula">sin x ~ x,  tan x ~ x,  arcsin x ~ x,  ln(1+x) ~ x
+(1+x)^α − 1 ~ αx,  eˣ − 1 ~ x,  1 − cos x ~ x²/2</span>
+<p>Применение: lim(x→0) sin(3x)/x = lim(x→0) 3x/x = 3.</p>`,
+  physAns: `<p><strong>Внутренняя энергия U</strong> — полная энергия молекул системы (кинетическая хаотического движения + потенциальная взаимодействия). Для идеального газа: U = (i/2)·νRT, где i — число степеней свободы.</p>
+<p><strong>Работа газа</strong> при квазистатическом процессе:</p>
+<span class="formula">δA = p · dV;  A = ∫(V₁ до V₂) p dV</span>
+<p>Работа равна площади под p–V кривой. При изохорном процессе A = 0.</p>
+<p><strong>Теплота Q</strong> — энергия, передаваемая системе за счёт теплообмена. Знак: Q > 0 — поглощение, Q < 0 — отдача.</p>
+<p><strong>Первое начало термодинамики</strong> — закон сохранения и превращения энергии:</p>
+<span class="formula">δQ = dU + δA  или  Q = ΔU + A</span>
+<p>Тепло, полученное системой, идёт на изменение внутренней энергии и совершение работы.</p>
+<p><strong>Применение к процессам идеального газа:</strong></p>
+<ul class="ans-list">
+  <li><strong>Изохорный</strong> (V = const): A = 0; Q = ΔU = νCᵥΔT; Cᵥ = (i/2)R</li>
+  <li><strong>Изобарный</strong> (p = const): A = pΔV = νRΔT; Q = νCₚΔT; Cₚ = Cᵥ + R</li>
+  <li><strong>Изотермный</strong> (T = const): ΔU = 0; Q = A = νRT·ln(V₂/V₁)</li>
+  <li><strong>Адиабатный</strong> (Q = 0): 0 = ΔU + A; уравнение Пуассона: pVᵞ = const, γ = Cₚ/Cᵥ</li>
+</ul>
+<p>В реальных тепловых процессах в Казахстане (работа ТЭЦ, отопление) первое начало определяет эффективность теплообмена.</p>`
+},
+{
+  n: 5,
+  math: "Понятие функции. Способы задания функций. Свойства функции.",
+  phys: "Обратимые и необратимые процессы. Идеальная тепловая машина Карно и её КПД. Второе начало термодинамики.",
+  mathAns: `<p><strong>Функция</strong> y = f(x) — правило (соответствие), по которому каждому значению x из области определения D(f) ставится в соответствие единственное значение y из области значений E(f).</p>
+<p><strong>Способы задания:</strong></p>
+<ul class="ans-list">
+  <li><strong>Аналитический</strong> (формулой): явный y = f(x); неявный F(x,y) = 0; параметрический x = φ(t), y = ψ(t)</li>
+  <li><strong>Табличный:</strong> таблица пар (x_i, y_i)</li>
+  <li><strong>Графический:</strong> кривая на координатной плоскости</li>
+  <li><strong>Словесный:</strong> алгоритм вычисления</li>
+</ul>
+<p><strong>Свойства функции:</strong></p>
+<ul class="ans-list">
+  <li><strong>Чётность:</strong> f(−x) = f(x) (чётная: парабола), f(−x) = −f(x) (нечётная: кубическая)</li>
+  <li><strong>Периодичность:</strong> f(x+T) = f(x); минимальный T — период</li>
+  <li><strong>Монотонность:</strong> строго возрастающая / убывающая</li>
+  <li><strong>Ограниченность:</strong> ∃M: |f(x)| ≤ M для всех x ∈ D</li>
+  <li><strong>Непрерывность:</strong> нет разрывов (подробнее — билет 11)</li>
+  <li><strong>Элементарные функции:</strong> степенная, показательная, логарифмическая, тригонометрические, обратные тригонометрические и их композиции</li>
+</ul>
+<p><strong>Обратная функция:</strong> если f строго монотонна, то существует f⁻¹: E(f) → D(f). Графики f и f⁻¹ симметричны относительно y = x.</p>`,
+  physAns: `<p><strong>Обратимый процесс</strong> — квазистатический, который может пройти в обратном направлении, возвращая систему и окружение в исходное состояние без внешних затрат. <strong>Необратимый</strong> — реальный процесс с трением, теплопроводностью; самопроизвольный переход от порядка к хаосу.</p>
+<p><strong>Цикл Карно</strong> — идеальный обратимый цикл, состоящий из двух изотерм и двух адиабат:</p>
+<ul class="ans-list">
+  <li>1→2: изотермное расширение при T₁ (нагреватель), поглощение Q₁</li>
+  <li>2→3: адиабатное расширение, T₁ → T₂</li>
+  <li>3→4: изотермное сжатие при T₂ (холодильник), отдача Q₂</li>
+  <li>4→1: адиабатное сжатие, T₂ → T₁</li>
+</ul>
+<p><strong>КПД цикла Карно:</strong></p>
+<span class="formula">η = A/Q₁ = 1 − Q₂/Q₁ = 1 − T₂/T₁</span>
+<p>КПД зависит только от температур нагревателя T₁ и холодильника T₂ (в Кельвинах). Это максимально возможный КПД для любой тепловой машины, работающей между этими температурами.</p>
+<p><strong>Второе начало термодинамики</strong> — несколько эквивалентных формулировок:</p>
+<ul class="ans-list">
+  <li><strong>Клаузиус:</strong> теплота не может самопроизвольно переходить от холодного тела к горячему.</li>
+  <li><strong>Томсон (Кельвин):</strong> невозможно создать вечный двигатель 2-го рода (устройство, полностью превращающее теплоту одного источника в работу).</li>
+  <li><strong>Энтропия:</strong> в изолированной системе энтропия не убывает: ΔS ≥ 0; dS = δQ/T (для обратимых процессов).</li>
+</ul>
+<p>Второе начало указывает направление самопроизвольных процессов в природе.</p>`
+},
+{
+  n: 6,
+  math: "Предел функции. Основные теоремы о пределах. Раскрытие неопределённостей. Замечательные пределы.",
+  phys: "Напряжённость электрического поля и её связь с потенциалом. Электродвижущая сила. Закон Ома.",
+  mathAns: `<p><strong>Предел функции</strong> при x → x₀ (по Коши): число A называется пределом f(x), если:</p>
+<span class="formula">∀ε > 0 ∃δ > 0: 0 < |x − x₀| < δ ⟹ |f(x) − A| < ε</span>
+<p><strong>Основные теоремы:</strong> предел единственен; арифметика (±, ·, /); предел сложной функции; если f ≤ g ≤ h и пределы f, h равны A → предел g = A (теорема сжатой переменной).</p>
+<p><strong>Раскрытие неопределённостей:</strong></p>
+<ul class="ans-list">
+  <li><strong>0/0:</strong> разложить, сократить, применить эквивалентные б.м., правило Лопиталя</li>
+  <li><strong>∞/∞:</strong> делить на высшую степень; правило Лопиталя</li>
+  <li><strong>0·∞:</strong> свести к 0/0 или ∞/∞</li>
+  <li><strong>1^∞, 0^0, ∞^0:</strong> логарифмировать, затем предел → второй замечательный</li>
+  <li><strong>∞ − ∞:</strong> общий знаменатель или умножение на сопряжённое</li>
+</ul>
+<p><strong>Правило Лопиталя:</strong> если 0/0 или ∞/∞, то lim f/g = lim f'/g' (при существовании).</p>
+<p><strong>Замечательные пределы:</strong></p>
+<span class="formula">lim(x→0) sin x / x = 1        (1-й замечательный)</span>
+<span class="formula">lim(x→∞) (1 + 1/x)^x = e      (2-й замечательный)</span>
+<p>Из 2-го: lim(x→0)(1+x)^(1/x) = e; lim(x→0) ln(1+x)/x = 1; lim(x→0)(eˣ−1)/x = 1.</p>`,
+  physAns: `<p><strong>Напряжённость E⃗</strong> — силовая характеристика электрического поля: сила, действующая на единичный положительный заряд:</p>
+<span class="formula">E⃗ = F⃗ / q</span>
+<p><strong>Потенциал φ</strong> — энергетическая характеристика: потенциальная энергия единичного заряда: W = qφ.</p>
+<p><strong>Связь E⃗ и φ:</strong> поле потенциально, E⃗ — отрицательный градиент потенциала:</p>
+<span class="formula">E⃗ = −grad φ = −∇φ</span>
+<p>Компоненты: Eₓ = −∂φ/∂x, E_y = −∂φ/∂y, E_z = −∂φ/∂z. В однородном поле: E = −Δφ/Δl = U/d.</p>
+<p><strong>Электродвижущая сила (ЭДС) ε</strong> — работа сторонних сил по перемещению единичного заряда по замкнутому контуру; единица — вольт (В). Источник ЭДС поддерживает разность потенциалов за счёт неэлектрических (химических, механических и др.) сил.</p>
+<p><strong>Закон Ома для участка цепи:</strong></p>
+<span class="formula">I = U / R</span>
+<p><strong>Закон Ома для полной цепи</strong> (с учётом внутреннего сопротивления r источника):
+<span class="formula">I = ε / (R + r)</span></p>
+<p>Напряжение на зажимах источника: U = ε − I·r. При короткозамыкании R = 0: I_кз = ε/r.</p>
+<p><strong>В дифференциальной форме</strong> (для проводника): j⃗ = σ·E⃗, где σ — удельная проводимость (σ = 1/ρ).</p>`
+},
+{
+  n: 7,
+  math: "Признаки возрастания и убывания функции. Экстремумы функций. Правила нахождения интервалов монотонности и экстремумов.",
+  phys: "Сопротивление проводников и его зависимость от температуры. Сверхпроводимость. Работа и мощность тока. Закон Джоуля–Ленца.",
+  mathAns: `<p><strong>Признаки монотонности:</strong> Если f дифференцируема на (a,b), то:</p>
+<ul class="ans-list">
+  <li>f'(x) > 0 на (a,b) ⟹ f строго возрастает на (a,b)</li>
+  <li>f'(x) < 0 на (a,b) ⟹ f строго убывает на (a,b)</li>
+  <li>f'(x) = 0 всюду ⟹ f = const</li>
+</ul>
+<p><strong>Экстремум</strong> — точка x₀, где функция меняет характер монотонности. Необходимое условие: f'(x₀) = 0 (критическая точка) или f' не существует.</p>
+<p><strong>Первый достаточный признак:</strong> если f' меняет знак с «+» на «−» при прохождении через x₀ — <strong>максимум</strong>; с «−» на «+» — <strong>минимум</strong>; знак не меняет — перегиб.</p>
+<p><strong>Второй достаточный признак:</strong> если f'(x₀) = 0 и f''(x₀) > 0 — минимум; f''(x₀) < 0 — максимум; f''(x₀) = 0 — неопределённость.</p>
+<p><strong>Алгоритм нахождения:</strong></p>
+<ul class="ans-list">
+  <li>Найти f'(x)</li>
+  <li>Решить f'(x) = 0; найти точки, где f' не существует</li>
+  <li>Расставить знаки f' на интервалах через критические точки</li>
+  <li>Определить характер каждой критической точки</li>
+</ul>`,
+  physAns: `<p><strong>Сопротивление проводника:</strong></p>
+<span class="formula">R = ρ · l / S</span>
+<p>где ρ — удельное сопротивление (Ом·м), l — длина, S — площадь сечения.</p>
+<p><strong>Зависимость от температуры</strong> (для металлов, линейный закон):</p>
+<span class="formula">R(T) = R₀ · (1 + α · ΔT)</span>
+<p>α — температурный коэффициент сопротивления (для меди α ≈ 4·10⁻³ К⁻¹). Физически: рост ионных колебаний в решётке увеличивает рассеяние электронов.</p>
+<p><strong>Сверхпроводимость</strong> — явление полного исчезновения электрического сопротивления при температуре ниже критической T_кр (открыто Камерлинг-Оннесом, 1911, на ртути T_кр = 4,2 К). Высокотемпературные сверхпроводники (ВТСП): T_кр до 130–165 К. Применение: МРТ-аппараты, магнитные левитирующие поезда.</p>
+<p><strong>Работа и мощность тока:</strong></p>
+<span class="formula">A = q · U = I · U · t  [Дж]</span>
+<span class="formula">P = A/t = I · U = I²R = U²/R  [Вт]</span>
+<p><strong>Закон Джоуля–Ленца</strong> — количество теплоты, выделяемой в проводнике с током:</p>
+<span class="formula">Q = I² · R · t</span>
+<p>В дифференциальной форме: dQ/dt = I²R. Применение: электронагревательные приборы (бытовые нагреватели, широко используемые в Казахстане в зимнее время).</p>`
+},
+{
+  n: 8,
+  math: "Эквивалентные бесконечно малые и их применение для вычисления пределов.",
+  phys: "Переменный ток. Сопротивление, индуктивность и ёмкость в цепи переменного тока. Работа и мощность переменного тока.",
+  mathAns: `<p><strong>Эквивалентные б.м.</strong> α ~ β при x → x₀ означает: lim α/β = 1.</p>
+<p><strong>Свойства:</strong></p>
+<ul class="ans-list">
+  <li>Транзитивность: α ~ β, β ~ γ ⟹ α ~ γ</li>
+  <li>При умножении/делении можно заменять: lim(αγ/βδ) = lim(α/β)·lim(γ/δ)</li>
+  <li><strong>Нельзя</strong> заменять в суммах: lim(α − β) ≠ lim(γ − δ) в общем случае</li>
+</ul>
+<p><strong>Таблица основных эквивалентных б.м.</strong> при u → 0:</p>
+<span class="formula">sin u ~ u,   tan u ~ u,   arcsin u ~ u,   arctan u ~ u
+ln(1 + u) ~ u,   eᵘ − 1 ~ u,   1 − cos u ~ u²/2
+(1 + u)^α − 1 ~ αu,   sinh u ~ u,   √(1+u) − 1 ~ u/2</span>
+<p><strong>Примеры:</strong></p>
+<ul class="ans-list">
+  <li>lim(x→0) (1 − cos 2x) / x² = lim(x→0) (4x²/2) / x² = 2</li>
+  <li>lim(x→0) (e^(3x) − 1) / sin(5x) = lim(x→0) 3x/(5x) = 3/5</li>
+  <li>lim(x→0) ln(1 + x²) / (1 − cos x) = lim(x→0) x² / (x²/2) = 2</li>
+</ul>
+<p>Метод эквивалентных б.м. значительно ускоряет вычисление пределов по сравнению с правилом Лопиталя, особенно при произведениях и частных.</p>`,
+  physAns: `<p><strong>Переменный ток</strong> — ток, периодически меняющий направление и величину. Стандарт в Казахстане: f = 50 Гц, U_действ = 220 В.</p>
+<span class="formula">u(t) = U_m · sin(ωt + φ_u),   i(t) = I_m · sin(ωt + φ_i)</span>
+<p>Действующие (эффективные) значения: U = U_m/√2, I = I_m/√2.</p>
+<p><strong>Активное сопротивление R:</strong> ток и напряжение совпадают по фазе. U_R = I·R.</p>
+<p><strong>Индуктивность L:</strong> ЭДС самоиндукции e_L = −L·di/dt; напряжение опережает ток на π/2. Индуктивное сопротивление:
+<span class="formula">X_L = ω · L = 2π · f · L</span></p>
+<p><strong>Ёмкость C:</strong> напряжение отстаёт от тока на π/2. Ёмкостное сопротивление:
+<span class="formula">X_C = 1 / (ω · C)</span></p>
+<p><strong>Полное сопротивление (импеданс) цепи RLC:</strong></p>
+<span class="formula">Z = √(R² + (X_L − X_C)²)</span>
+<p><strong>Резонанс</strong>: X_L = X_C ⟹ Z = R (минимум), ω₀ = 1/√(LC).</p>
+<p><strong>Мощность переменного тока:</strong></p>
+<ul class="ans-list">
+  <li>Активная: P = U·I·cos φ (Вт) — реально потребляемая</li>
+  <li>Реактивная: Q = U·I·sin φ (вар)</li>
+  <li>Полная: S = U·I (В·А)</li>
+  <li>cos φ — коэффициент мощности</li>
+</ul>`
+},
+{
+  n: 9,
+  math: "Определённый интеграл. Свойства определённого интеграла. Формула Ньютона–Лейбница.",
+  phys: "Магнитное поле. Действие магнитного поля на ток. Закон Ампера. Правило Ленца.",
+  mathAns: `<p><strong>Определённый интеграл.</strong> Пусть f определена на [a,b]. Разобьём [a,b] на n частей точками a = x₀ < x₁ < … < xₙ = b. Интегральная сумма Римана:</p>
+<span class="formula">S_n = Σ f(ξᵢ)·Δxᵢ,  где ξᵢ ∈ [xᵢ₋₁, xᵢ]</span>
+<p>Если при λ = max Δxᵢ → 0 предел S_n не зависит от разбиения и выбора ξᵢ, то он называется <strong>определённым интегралом:</strong></p>
+<span class="formula">∫(a до b) f(x)dx = lim(λ→0) Σ f(ξᵢ)·Δxᵢ</span>
+<p><strong>Свойства:</strong></p>
+<ul class="ans-list">
+  <li>Линейность: ∫(αf + βg)dx = α∫f·dx + β∫g·dx</li>
+  <li>Аддитивность: ∫(a→b) = ∫(a→c) + ∫(c→b)</li>
+  <li>∫(a→a) f·dx = 0; ∫(a→b) = −∫(b→a)</li>
+  <li>Если f ≥ 0, то ∫ ≥ 0; оценка: m(b−a) ≤ ∫ ≤ M(b−a)</li>
+  <li>Теорема о среднем: ∃ξ ∈ (a,b): ∫(a→b) f·dx = f(ξ)·(b−a)</li>
+</ul>
+<p><strong>Формула Ньютона–Лейбница</strong> (фундаментальная теорема анализа):</p>
+<span class="formula">∫(a до b) f(x)dx = F(b) − F(a) = F(x)|_(a до b)</span>
+<p>где F — любая первообразная f. Это связывает интегрирование с дифференцированием.</p>`,
+  physAns: `<p><strong>Магнитное поле</strong> — вид электромагнитного поля, порождаемый движущимися зарядами (токами) и переменным электрическим полем. Характеристика: вектор магнитной индукции B⃗ [Тл].</p>
+<p><strong>Сила Лоренца</strong> — действие поля на движущийся заряд:</p>
+<span class="formula">F⃗ = q · v⃗ × B⃗;   |F| = q · v · B · sin α</span>
+<p><strong>Закон Ампера</strong> — сила, действующая на элемент тока dl в магнитном поле:</p>
+<span class="formula">dF⃗ = I · dl⃗ × B⃗;   |dF| = I · dl · B · sin α</span>
+<p>Направление определяется правилом левой руки.</p>
+<p><strong>Взаимодействие параллельных токов:</strong> одинаковые направления — притяжение; противоположные — отталкивание. Сила на единицу длины: F/l = μ₀I₁I₂/(2πd).</p>
+<p><strong>Закон электромагнитной индукции (правило Ленца):</strong> индуцированный ток направлен так, чтобы противодействовать причине, его вызывающей (изменению потока Ф):</p>
+<span class="formula">ε_инд = −dΦ/dt,  Φ = ∫ B⃗ · dS⃗</span>
+<p>Знак «−» отражает правило Ленца. Это следствие закона сохранения энергии.</p>
+<p><strong>Работа по перемещению проводника</strong> в магнитном поле: A = BIl·Δx = I·ΔΦ.</p>`
+},
+{
+  n: 10,
+  math: "Полное исследование функции и построение графика.",
+  phys: "Электромагнитная индукция. Самоиндукция. Закон Био–Савара–Лапласа.",
+  mathAns: `<p><strong>Схема полного исследования функции y = f(x):</strong></p>
+<ul class="ans-list">
+  <li><strong>1. Область определения D(f)</strong> — найти допустимые x.</li>
+  <li><strong>2. Чётность/нечётность</strong> — проверить f(−x).</li>
+  <li><strong>3. Периодичность</strong> — для тригонометрических.</li>
+  <li><strong>4. Нули и знак функции</strong> — f(x) = 0; f(x) > 0 / f(x) < 0.</li>
+  <li><strong>5. Разрывы и асимптоты</strong>: вертикальная x = a (если предел → ∞); горизонтальная y = lim f(x) при x → ±∞; наклонная y = kx+b, где k = lim f(x)/x, b = lim(f(x)−kx).</li>
+  <li><strong>6. Монотонность и экстремумы</strong> — через f'(x) (билет 7).</li>
+  <li><strong>7. Выпуклость и точки перегиба</strong> — через f''(x): f'' > 0 → выпуклость вниз (вогнутость); f'' < 0 → выпуклость вверх. Перегиб: f'' = 0 и знак меняется.</li>
+  <li><strong>8. Построение графика</strong> — нанести найденные особые точки и наметить ход кривой.</li>
+</ul>
+<p><strong>Пример:</strong> y = x³ − 3x. D = ℝ; нечётная; f' = 3x²−3 = 0 → x = ±1; f(1) = −2 (min), f(−1) = 2 (max); f'' = 6x = 0 → x = 0 (перегиб); асимптот нет.</p>`,
+  physAns: `<p><strong>Электромагнитная индукция</strong> (Фарадей, 1831) — возникновение ЭДС в контуре при изменении магнитного потока Ф:</p>
+<span class="formula">ε = −dΦ/dt,  Φ = B · S · cos α</span>
+<p><strong>Самоиндукция</strong> — явление возникновения ЭДС индукции в самом проводнике при изменении тока в нём. Собственный поток: Ψ = L·I, ЭДС самоиндукции:</p>
+<span class="formula">ε_L = −L · dI/dt</span>
+<p>L — индуктивность [Гн]. При замыкании ключа ток нарастает плавно (катушка сопротивляется); при размыкании — возможна искра.</p>
+<p><strong>Энергия магнитного поля катушки:</strong>
+<span class="formula">W = L · I² / 2</span></p>
+<p><strong>Закон Био–Савара–Лапласа</strong> определяет индукцию dB⃗, создаваемую элементом тока I·dl⃗ в точке на расстоянии r:</p>
+<span class="formula">dB⃗ = (μ₀/4π) · I · dl⃗ × r̂ / r²</span>
+<p>где μ₀ = 4π·10⁻⁷ Гн/м — магнитная постоянная.</p>
+<p><strong>Примеры применения:</strong></p>
+<ul class="ans-list">
+  <li>Поле длинного прямого тока: B = μ₀I/(2πR)</li>
+  <li>Поле в центре кругового витка: B = μ₀I/(2R)</li>
+  <li>Поле соленоида: B = μ₀·n·I (n — число витков/м)</li>
+</ul>`
+},
+{
+  n: 11,
+  math: "Свойства непрерывных функций. Основные теоремы о непрерывных функциях.",
+  phys: "Небесная сфера — основы сферической и практической астрономии. Звёздное небо и видимое суточное вращение. Положение оси мира.",
+  mathAns: `<p><strong>Непрерывность функции</strong> в точке x₀: lim(x→x₀) f(x) = f(x₀), т.е. предел существует, равен значению функции в точке.</p>
+<p><strong>Виды разрывов:</strong> устранимый (предел есть, ≠ f(x₀)); разрыв 1-го рода (одно/двусторонний предел конечны, но ≠); разрыв 2-го рода (предел бесконечен или не существует).</p>
+<p><strong>Свойства непрерывных функций:</strong></p>
+<ul class="ans-list">
+  <li>Сумма, разность, произведение непрерывных непрерывны.</li>
+  <li>Частное непрерывно в точках, где знаменатель ≠ 0.</li>
+  <li>Суперпозиция (сложная функция) непрерывных непрерывна.</li>
+</ul>
+<p><strong>Основные теоремы (для f, непрерывной на [a,b]):</strong></p>
+<ul class="ans-list">
+  <li><strong>Теорема Вейерштрасса (об ограниченности и достижимости):</strong> f ограничена на [a,b] и достигает своих наибольшего и наименьшего значений.</li>
+  <li><strong>Теорема Больцано–Коши (о промежуточных значениях):</strong> если f(a) и f(b) разных знаков, то ∃c ∈ (a,b): f(c) = 0. Обобщение: f принимает все значения между f(a) и f(b).</li>
+  <li><strong>Теорема о равномерной непрерывности (Кантор):</strong> f, непрерывная на [a,b], равномерно непрерывна на нём.</li>
+</ul>`,
+  physAns: `<p><strong>Небесная сфера</strong> — воображаемая сфера произвольного радиуса с центром в точке наблюдения (или в центре Земли), на которую проецируются небесные тела. Используется для описания видимого положения звёзд и планет.</p>
+<p><strong>Основные точки и линии небесной сферы:</strong></p>
+<ul class="ans-list">
+  <li><strong>Зенит (Z) и надир (Z'):</strong> точки пересечения вертикали наблюдателя со сферой</li>
+  <li><strong>Небесный меридиан:</strong> большой круг через зенит и полюсы</li>
+  <li><strong>Горизонт:</strong> большой круг, перпендикулярный отвесной линии</li>
+  <li><strong>Ось мира:</strong> ось суточного вращения сферы (параллельна оси вращения Земли)</li>
+  <li><strong>Полюсы мира P и P':</strong> точки пересечения оси мира со сферой</li>
+  <li><strong>Небесный экватор:</strong> большой круг, перпендикулярный оси мира</li>
+</ul>
+<p><strong>Видимое суточное вращение</strong> — следствие осевого вращения Земли; происходит с периодом ~24 ч (звёздные сутки ≈ 23 ч 56 мин). Звёзды описывают параллели — малые круги, параллельные небесному экватору.</p>
+<p><strong>Положение оси мира относительно горизонта:</strong> угол между осью мира и плоскостью горизонта равен географической широте φ наблюдателя. В Павлодаре (φ ≈ 52°N) полярная звезда находится на высоте ~52° над горизонтом. Для φ = 90° (полюс) ось вертикальна; для φ = 0° (экватор) — горизонтальна.</p>`
+},
+{
+  n: 12,
+  math: "Производная функции. Геометрический, механический и экономический смысл. Связь непрерывности и дифференцируемости.",
+  phys: "Астрономические координаты: горизонтальные и экваториальные системы координат. Кульминация. Высота светила в меридиане. Условие видимости.",
+  mathAns: `<p><strong>Производная</strong> функции f в точке x₀ — предел отношения приращения функции к приращению аргумента:</p>
+<span class="formula">f'(x₀) = lim(Δx→0) Δy/Δx = lim(Δx→0) [f(x₀+Δx) − f(x₀)] / Δx</span>
+<p><strong>Геометрический смысл:</strong> f'(x₀) = tg α, где α — угол наклона касательной к графику в точке (x₀, f(x₀)).</p>
+<p><strong>Механический смысл:</strong> если x = t (время), y = s(t) (путь), то s'(t) = v(t) — мгновенная скорость; v'(t) = a(t) — ускорение.</p>
+<p><strong>Экономический смысл (предельный анализ):</strong> если C(q) — затраты при объёме q, то C'(q) — предельные затраты (изменение затрат при увеличении выпуска на единицу).</p>
+<p><strong>Связь непрерывности и дифференцируемости:</strong></p>
+<ul class="ans-list">
+  <li>Если f дифференцируема в x₀, то f непрерывна в x₀.</li>
+  <li>Обратное неверно: f(x) = |x| непрерывна в 0, но не дифференцируема (угол).</li>
+  <li>Функция Вейерштрасса: непрерывна всюду, но нигде не дифференцируема.</li>
+</ul>`,
+  physAns: `<p><strong>Горизонтальная система координат:</strong></p>
+<ul class="ans-list">
+  <li><strong>Высота h</strong> — угол от плоскости горизонта до светила (0° … ±90°). Или зенитное расстояние z = 90° − h</li>
+  <li><strong>Азимут A</strong> — угол от юга (или севера) по горизонту до вертикального круга светила (0°…360°)</li>
+</ul>
+<p><strong>Экваториальная система координат:</strong></p>
+<ul class="ans-list">
+  <li><strong>Склонение δ</strong> — угол от небесного экватора (аналог широты): −90°…+90°</li>
+  <li><strong>Прямое восхождение α</strong> (или часовой угол t) — аналог долготы: α от 0 до 24 ч</li>
+</ul>
+<p><strong>Кульминация</strong> — момент прохождения светила через небесный меридиан (часовой угол = 0). <strong>Верхняя кульминация</strong> — наибольшая высота над горизонтом; <strong>нижняя</strong> — наименьшая.</p>
+<p><strong>Высота светила в меридиане</strong> (верхняя кульминация для δ ≤ φ):</p>
+<span class="formula">h = 90° − φ + δ</span>
+<p>Для Павлодара (φ ≈ 52°): Солнце в летнее солнцестояние (δ = +23,5°): h ≈ 61,5°; в зимнее (δ = −23,5°): h ≈ 14,5°.</p>
+<p><strong>Условие видимости:</strong> светило видно, если h > 0°, т.е. δ > φ − 90°. Незаходящие (приполярные) звёзды: δ > 90° − φ.</p>`
+},
+{
+  n: 13,
+  math: "Основные правила дифференцирования функций одной переменной.",
+  phys: "Движение Земли вокруг Солнца и кажущееся годичное движение Солнца по эклиптике. Основные точки эклиптики.",
+  mathAns: `<p><strong>Основные правила (формулы):</strong></p>
+<span class="formula">(C)' = 0;   (xⁿ)' = n·xⁿ⁻¹;   (eˣ)' = eˣ;   (aˣ)' = aˣ·ln a
+(ln x)' = 1/x;   (log_a x)' = 1/(x·ln a)
+(sin x)' = cos x;   (cos x)' = −sin x
+(tan x)' = 1/cos²x;   (cot x)' = −1/sin²x
+(arcsin x)' = 1/√(1−x²);   (arccos x)' = −1/√(1−x²)
+(arctan x)' = 1/(1+x²);   (arccot x)' = −1/(1+x²)</span>
+<p><strong>Правила дифференцирования:</strong></p>
+<ul class="ans-list">
+  <li>Линейность: (αu + βv)' = αu' + βv'</li>
+  <li>Произведение: (u·v)' = u'·v + u·v'</li>
+  <li>Частное: (u/v)' = (u'·v − u·v') / v²</li>
+  <li>Сложная функция: (f(g(x)))' = f'(g(x))·g'(x)</li>
+  <li>Обратная функция: (f⁻¹)'(y) = 1/f'(x)</li>
+</ul>
+<p><strong>Пример:</strong> y = x²·sin x → y' = 2x·sin x + x²·cos x.</p>`,
+  physAns: `<p><strong>Движение Земли вокруг Солнца</strong> происходит по эллиптической орбите (первый закон Кеплера) с периодом T = 365,25 сут (тропический год). Солнце находится в одном из фокусов эллипса. Среднее расстояние Земля–Солнце: 1 а.е. = 1,496·10¹¹ м.</p>
+<p><strong>Перигелий</strong> (ближайшая точка орбиты) — начало января (~147 млн км); <strong>афелий</strong> — начало июля (~152 млн км).</p>
+<p><strong>Эклиптика</strong> — большой круг небесной сферы, по которому перемещается Солнце (кажущееся движение). Плоскость эклиптики наклонена к небесному экватору под углом ε ≈ 23°26'.</p>
+<p><strong>Основные точки эклиптики:</strong></p>
+<ul class="ans-list">
+  <li><strong>Точка весеннего равноденствия ♈</strong> (Овен): ~20–21 марта; Солнце переходит из ю.п. в с.п.; α = 0 ч, δ = 0°</li>
+  <li><strong>Летнее солнцестояние ♋:</strong> ~21–22 июня; δ = +23°26' (максимум); самый длинный день в СП</li>
+  <li><strong>Точка осеннего равноденствия ♎:</strong> ~22–23 сентября; δ = 0°</li>
+  <li><strong>Зимнее солнцестояние ♑:</strong> ~21–22 декабря; δ = −23°26'; самый короткий день в СП</li>
+</ul>
+<p>В Казахстане (СП) летом — длинный световой день, зимой — короткий. Смена времён года обусловлена наклоном оси Земли, а не изменением расстояния до Солнца.</p>`
+},
+{
+  n: 14,
+  math: "Уравнения касательной и нормали к кривой.",
+  phys: "Тропический год. Зодиакальные созвездия. Смена времён года и климатические пояса. Проблема измерений времени. Единицы времени. Звёздное и солнечное время.",
+  mathAns: `<p><strong>Касательная</strong> к кривой y = f(x) в точке M(x₀, y₀):</p>
+<span class="formula">y − y₀ = f'(x₀) · (x − x₀)</span>
+<p>Если f'(x₀) = k — угловой коэффициент (наклон), то это уравнение прямой.</p>
+<p><strong>Особые случаи:</strong></p>
+<ul class="ans-list">
+  <li>f'(x₀) = 0 → касательная горизонтальна: y = y₀</li>
+  <li>f'(x₀) → ∞ → касательная вертикальна: x = x₀</li>
+</ul>
+<p><strong>Нормаль</strong> — прямая, перпендикулярная касательной в точке касания:</p>
+<span class="formula">y − y₀ = −(1/f'(x₀)) · (x − x₀)</span>
+<p>Произведение угловых коэффициентов касательной и нормали равно −1: k_кас · k_норм = −1.</p>
+<p><strong>Для кривой, заданной параметрически</strong> x = φ(t), y = ψ(t): касательная в точке t = t₀:
+<span class="formula">dy/dx = ψ'(t) / φ'(t)</span></p>
+<p><strong>Пример:</strong> y = x². В точке (2,4): y' = 2x → y'(2) = 4. Касательная: y − 4 = 4(x − 2) → y = 4x − 4. Нормаль: y − 4 = −(1/4)(x − 2) → y = −x/4 + 9/2.</p>`,
+  physAns: `<p><strong>Тропический год</strong> — промежуток времени между двумя последовательными прохождениями Солнца через точку весеннего равноденствия: T_тр = 365 сут 5 ч 48 мин 46 с ≈ 365,2422 сут.</p>
+<p><strong>Зодиакальные созвездия</strong> — 12 созвездий, через которые проходит эклиптика (плюс Змееносец — фактически 13): Овен, Телец, Близнецы, Рак, Лев, Дева, Весы, Скорпион, Стрелец, Козерог, Водолей, Рыбы. Вследствие прецессии земной оси (~26 000 лет) астрологические знаки не совпадают с реальными созвездиями.</p>
+<p><strong>Смена времён года</strong> обусловлена наклоном оси Земли (ε = 23,5°) к плоскости орбиты, а не изменением расстояния.</p>
+<p><strong>Климатические пояса Казахстана:</strong> умеренный (основная территория), резко континентальный климат; летом T до +45°C, зимой до −45°C.</p>
+<p><strong>Единицы времени:</strong></p>
+<ul class="ans-list">
+  <li>Сутки — период вращения Земли (звёздные 23 ч 56 мин 4 с; солнечные 24 ч)</li>
+  <li>Год — тропический 365,2422 сут</li>
+  <li>Месяц — синодический 29,53 сут</li>
+</ul>
+<p><strong>Звёздное время</strong> S = часовой угол точки весеннего равноденствия; используется в астрономии. <strong>Истинное солнечное время</strong> T_⊙ = часовой угол Солнца + 12 ч. <strong>Среднее солнечное время</strong> — равномерное, введено из-за неравномерности движения Солнца по эклиптике.</p>`
+},
+{
+  n: 15,
+  math: "Производная сложной функции. Производная обратной функции.",
+  phys: "История возникновения и развития календаря. Новый и старый стиль. Звёздные каталоги и астрономические ежегодники. Универсальный инструмент.",
+  mathAns: `<p><strong>Производная сложной функции (цепное правило):</strong></p>
+<p>Если y = f(u), u = g(x), то y = f(g(x)) и:</p>
+<span class="formula">dy/dx = dy/du · du/dx = f'(u) · g'(x) = f'(g(x)) · g'(x)</span>
+<p><strong>Обозначение Лейбница:</strong> y'_x = y'_u · u'_x</p>
+<p><strong>Многократная цепочка:</strong> y = f(u), u = g(v), v = h(x):
+<span class="formula">y'_x = f'_u · g'_v · h'_x</span></p>
+<p><strong>Примеры:</strong></p>
+<ul class="ans-list">
+  <li>y = sin(3x²+1): u = 3x²+1, y'=(cos u)·6x = 6x·cos(3x²+1)</li>
+  <li>y = e^(sin x): y' = e^(sin x)·cos x</li>
+  <li>y = ln(x²+1): y' = 2x/(x²+1)</li>
+  <li>y = (tg x)^5: y' = 5(tg x)^4 · (1/cos²x)</li>
+</ul>
+<p><strong>Производная обратной функции:</strong></p>
+<p>Если y = f(x) и существует обратная x = f⁻¹(y) = g(y), то:</p>
+<span class="formula">(f⁻¹)'(y) = g'(y) = 1 / f'(x) = 1 / f'(g(y))</span>
+<p><strong>Пример:</strong> y = arcsin x — обратная к x = sin y; (arcsin x)' = 1/cos y = 1/√(1−sin²y) = 1/√(1−x²).</p>`,
+  physAns: `<p><strong>История календаря.</strong> Календарь — система счёта больших промежутков времени. Три природные единицы: сутки, месяц (лунный), год (тропический). Их несоизмеримость породила разные системы.</p>
+<ul class="ans-list">
+  <li><strong>Египетский</strong> (~4000 л.н.): 365 сут = 12 мес × 30 дн + 5 дней</li>
+  <li><strong>Юлианский</strong> (Юлий Цезарь, 46 до н.э.): 365 сут, раз в 4 года — 366 (високосный); средний год = 365,25 сут</li>
+  <li><strong>Григорианский</strong> (папа Григорий XIII, 1582): поправка — вековые годы (1700, 1800…) не являются високосными, кроме делящихся на 400 (1600, 2000). Средний год = 365,2425 сут — погрешность ~26 с в год</li>
+</ul>
+<p><strong>Старый и новый стиль:</strong> Россия перешла на григорианский в 1918 г. Разница в XX–XXI вв. = 13 дней (православное Рождество — 7 января н.с.). Казахстан официально использует григорианский календарь; наурыз — 21–22 марта (весеннее равноденствие).</p>
+<p><strong>Звёздные каталоги</strong> содержат координаты (α, δ), блеск, собственные движения звёзд (Гиппарка, Tycho-2, Gaia). <strong>Астрономические ежегодники</strong> — ежегодные таблицы положений планет, Солнца, Луны.</p>
+<p><strong>Универсальный инструмент</strong> — теодолит, позволяющий измерять горизонтальные и вертикальные углы; применяется для астрономического определения координат и поправок часов.</p>`
+},
+{
+  n: 16,
+  math: "Функция, заданная параметрически. Производная функции, заданной параметрически.",
+  phys: "Определение широты и поправки часов по зенитным расстояниям светил. Приближённые методы определения географических координат.",
+  mathAns: `<p><strong>Параметрическое задание:</strong> x = φ(t), y = ψ(t), t ∈ (α, β). Параметр t играет роль «посредника»: при изменении t точка (x, y) описывает кривую.</p>
+<p><strong>Примеры:</strong></p>
+<ul class="ans-list">
+  <li>Окружность: x = R cos t, y = R sin t, t ∈ [0, 2π]</li>
+  <li>Эллипс: x = a cos t, y = b sin t</li>
+  <li>Циклоида: x = a(t − sin t), y = a(1 − cos t)</li>
+</ul>
+<p><strong>Производная y по x:</strong></p>
+<span class="formula">dy/dx = (dy/dt) / (dx/dt) = ψ'(t) / φ'(t)   (при φ'(t) ≠ 0)</span>
+<p><strong>Вторая производная:</strong></p>
+<span class="formula">d²y/dx² = d(y'_x)/dx = (y'_x)'_t / φ'(t)</span>
+<p><strong>Пример — циклоида:</strong></p>
+<ul class="ans-list">
+  <li>x'_t = a(1 − cos t), y'_t = a sin t</li>
+  <li>dy/dx = sin t / (1 − cos t) = ctg(t/2)</li>
+  <li>При t = π (верхняя точка): dy/dx = 0 — горизонтальная касательная (максимум)</li>
+</ul>`,
+  physAns: `<p><strong>Определение географической широты φ</strong> по кульминации светила: измеряется зенитное расстояние z (или высота h = 90° − z) в момент верхней кульминации; зная склонение δ из каталога:</p>
+<span class="formula">φ = δ + z  (для светил в южной части меридиана)
+φ = 90° − h + δ</span>
+<p><strong>Поправка часов u = T_ист − T_часов</strong> определяется из момента кульминации: в момент верхней кульминации местное звёздное время S = α (прямое восхождение). Зная S и α, находим поправку.</p>
+<p><strong>Метод двух равных высот (Талькотт и др.):</strong> наблюдается момент, когда одно светило на востоке и другое на западе имеют одинаковые высоты — их среднее даёт момент culmination, из которого извлекается поправка.</p>
+<p><strong>Приближённые методы:</strong></p>
+<ul class="ans-list">
+  <li><strong>По Полярной звезде:</strong> высота Полярной ≈ φ (с точностью ~1° в любой момент)</li>
+  <li><strong>По Солнцу в полдень:</strong> φ ≈ 90° − h_⊙ + δ_⊙</li>
+  <li><strong>Полуденная линия (меридиан):</strong> тень гнома в полдень направлена строго на север (в СП) — определение направления полуденной линии</li>
+  <li><strong>GPS-навигаторы</strong> (современный метод): точность до нескольких метров</li>
+</ul>
+<p>В Казахстане астрономические методы исторически применялись Улугбеком и Бируни (билет 25).</p>`
+},
+{
+  n: 17,
+  math: "Функция, заданная неявно. Производная функции, заданной неявно.",
+  phys: "Кинематика Солнечной системы. Зарождение астрономии. Видимое движение планет.",
+  mathAns: `<p><strong>Неявное задание:</strong> функция задана уравнением F(x, y) = 0, из которого не выражают явно y = f(x). Пример: x² + y² = R² (окружность — две явные функции).</p>
+<p><strong>Дифференцирование неявной функции:</strong> дифференцируем F(x, y) = 0 по x, считая y = y(x):</p>
+<span class="formula">∂F/∂x + (∂F/∂y) · y' = 0</span>
+<span class="formula">y' = −(∂F/∂x) / (∂F/∂y)   (при ∂F/∂y ≠ 0)</span>
+<p><strong>Пример 1:</strong> x² + y² = R²:
+<span class="formula">2x + 2y·y' = 0  ⟹  y' = −x/y</span>
+Касательная в точке (x₀,y₀) перпендикулярна радиусу (y'·(y₀/x₀) = −1) — ✔</p>
+<p><strong>Пример 2:</strong> x³ + y³ = 3axy (фолиум Декарта):
+<span class="formula">3x² + 3y²·y' = 3a(y + x·y')
+y'(3y² − 3ax) = 3ay − 3x²
+y' = (ay − x²) / (y² − ax)</span></p>`,
+  physAns: `<p><strong>Солнечная система</strong> состоит из Солнца, 8 планет, карликовых планет, астероидов, комет, транснептуновых объектов и межпланетной среды. Возраст ~4,6 млрд лет.</p>
+<p><strong>Зарождение астрономии:</strong> наблюдения Вавилона (1000 л.н. до н.э.), Египта; в Древней Греции — Аристарх предложил гелиоцентрическую модель (~III в. до н.э.); Птолемей разработал геоцентрическую систему эпициклов (~II в. н.э.). Коперник (1543) — гелиоцентрическая система; Кеплер — законы движения планет (1609–1619); Ньютон — закон тяготения (1687).</p>
+<p><strong>Видимое движение планет:</strong> планеты движутся по эклиптике в прямом направлении (с запада на восток), но периодически совершают <strong>попятное движение</strong> (с востока на запад). Объяснение: обгон Землёй (для внутренних планет) или обгон Землёй внешних.</p>
+<p><strong>Конфигурации планет:</strong></p>
+<ul class="ans-list">
+  <li>Нижнее соединение (Венера, Меркурий): планета между Землёй и Солнцем</li>
+  <li>Верхнее соединение: Солнце между планетой и Землёй</li>
+  <li>Противостояние (внешние): планета и Солнце с разных сторон от Земли (наилучшие условия для наблюдения)</li>
+  <li>Квадратура: угол Земля–Солнце–планета = 90°</li>
+</ul>
+<p><strong>Синодический период S</strong> связан со звёздными: 1/S = 1/P − 1/P_⊕ (внешние); 1/S = 1/P_⊕ − 1/P (внутренние).</p>`
+},
+{
+  n: 18,
+  math: "Первообразная функция и неопределённый интеграл. Свойства неопределённого интеграла.",
+  phys: "Атмосфера, детали поверхности. Спутники планет. Кольца планет. Проблемы жизни на планетах Солнечной системы.",
+  mathAns: `<p><strong>Первообразная:</strong> F называется первообразной f на (a,b), если F'(x) = f(x) для всех x ∈ (a,b).</p>
+<p><strong>Теорема:</strong> если F — первообразная f, то все первообразные имеют вид F(x) + C, C = const.</p>
+<p><strong>Неопределённый интеграл:</strong></p>
+<span class="formula">∫ f(x)dx = F(x) + C</span>
+<p><strong>Свойства:</strong></p>
+<ul class="ans-list">
+  <li>(∫f·dx)' = f(x); d(∫f·dx) = f(x)dx</li>
+  <li>∫d(F(x)) = F(x) + C</li>
+  <li>Линейность: ∫(αf + βg)dx = α∫f·dx + β∫g·dx</li>
+</ul>
+<p><strong>Таблица основных интегралов:</strong></p>
+<span class="formula">∫xⁿdx = xⁿ⁺¹/(n+1)+C (n≠−1)   ∫dx/x = ln|x|+C
+∫eˣdx = eˣ+C   ∫aˣdx = aˣ/ln(a)+C
+∫sin x·dx = −cos x+C   ∫cos x·dx = sin x+C
+∫dx/cos²x = tg x+C   ∫dx/sin²x = −ctg x+C
+∫dx/√(1−x²) = arcsin x+C   ∫dx/(1+x²) = arctan x+C
+∫sh x·dx = ch x+C   ∫ch x·dx = sh x+C</span>`,
+  physAns: `<p><strong>Атмосферы планет:</strong></p>
+<ul class="ans-list">
+  <li><strong>Венера:</strong> CO₂ (96%) + N₂, давление 93 атм, парниковый эффект T ≈ 730 К</li>
+  <li><strong>Марс:</strong> CO₂ (95%), давление 0,006 атм, температура −80°C…+20°C; сезонные ледяные шапки CO₂</li>
+  <li><strong>Земля:</strong> N₂ (78%) + O₂ (21%) — уникальная биосферная атмосфера</li>
+  <li><strong>Юпитер, Сатурн:</strong> H₂ + He, мощные облачные системы, пятно Юпитера — вихрь ≥ 400 лет</li>
+  <li><strong>Уран, Нептун:</strong> ледяные гиганты, CH₄ в атмосфере (синий цвет)</li>
+</ul>
+<p><strong>Спутники планет:</strong> у Марса — Фобос и Деймос; у Юпитера >95 (Ганимед — больше Меркурия); у Сатурна — Титан (атмосфера из N₂); у Земли — Луна. Спутник Европа (Юпитер): подлёдный океан — возможное место жизни.</p>
+<p><strong>Кольца планет:</strong> Сатурн (наиболее мощные, лёд + пыль); также есть у Юпитера, Урана, Нептуна. Кольца Сатурна — обломки спутников.</p>
+<p><strong>Жизнь на планетах:</strong> Зона обитаемости (зона Голдилокс): расстояние от звезды, при котором жидкая вода устойчива. Для Солнечной системы: 0,95–1,37 а.е. Марс — исследуется (марсоходы Curiosity, Perseverance); Европа — перспективный объект. На остальных планетах жизнь маловероятна.</p>`
+},
+{
+  n: 19,
+  math: "Производные высших порядков. Дифференциалы высших порядков.",
+  phys: "Деление планет по физическим характеристикам на две группы. Особенности каждой. Малые планеты.",
+  mathAns: `<p><strong>Производная n-го порядка</strong> определяется рекурсивно:</p>
+<span class="formula">f⁽ⁿ⁾(x) = (f⁽ⁿ⁻¹⁾(x))',  f⁽⁰⁾ = f,  f⁽¹⁾ = f'</span>
+<p><strong>Формула Лейбница</strong> для производной n-го порядка произведения:</p>
+<span class="formula">(uv)⁽ⁿ⁾ = Σ(k=0 до n) C(n,k) · u⁽ᵏ⁾ · v⁽ⁿ⁻ᵏ⁾</span>
+<p><strong>Примеры производных n-го порядка:</strong></p>
+<span class="formula">(eˣ)⁽ⁿ⁾ = eˣ;   (sin x)⁽ⁿ⁾ = sin(x + nπ/2)
+(cos x)⁽ⁿ⁾ = cos(x + nπ/2);   (xᵐ)⁽ⁿ⁾ = m!/(m−n)! · xᵐ⁻ⁿ  (n ≤ m)</span>
+<p><strong>Механический смысл f'':</strong> ускорение (a = s'').</p>
+<p><strong>Дифференциал n-го порядка:</strong></p>
+<span class="formula">d¹f = f'·dx;   d²f = f''·(dx)² = f''·dx²
+dⁿf = f⁽ⁿ⁾·(dx)ⁿ</span>
+<p>Для функции нескольких переменных d²f = ∂²f/∂x²·dx² + 2∂²f/∂x∂y·dx·dy + ∂²f/∂y²·dy².</p>
+<p><strong>Применение:</strong> формула Тейлора использует производные всех порядков:
+<span class="formula">f(x) = Σ(k=0→n) f⁽ᵏ⁾(a)/k! · (x−a)ᵏ + R_n</span></p>`,
+  physAns: `<p><strong>Планеты земной группы</strong> (4 планеты: Меркурий, Венера, Земля, Марс):</p>
+<ul class="ans-list">
+  <li>Малые размеры и масса (d < 13 000 км)</li>
+  <li>Высокая плотность: 3,9–5,5 г/см³ (каменно-металлическое строение)</li>
+  <li>Малое число спутников (Земля — 1, Марс — 2, у остальных нет)</li>
+  <li>Твёрдая поверхность, кратеры, горы, вулканы</li>
+  <li>Медленное вращение</li>
+</ul>
+<p><strong>Планеты-гиганты</strong> (4 планеты: Юпитер, Сатурн, Уран, Нептун):</p>
+<ul class="ans-list">
+  <li>Огромные размеры (d от 49 000 до 143 000 км)</li>
+  <li>Малая плотность: 0,7–1,6 г/см³ (газово-жидкое строение: H₂, He)</li>
+  <li>Много спутников (у Юпитера >95, у Сатурна >145)</li>
+  <li>Кольца; быстрое вращение (сутки 10–17 ч)</li>
+  <li>Мощные магнитные поля и радиационные пояса</li>
+</ul>
+<p><strong>Малые планеты (астероиды):</strong> тела Солнечной системы размером от ~1 м до ~1000 км, движущиеся по орбитам вокруг Солнца. Пояс астероидов — между Марсом и Юпитером. Крупнейшие: Церера (~950 км, теперь карликовая планета), Паллада, Веста, Гигея.</p>
+<p><strong>Карликовые планеты:</strong> Плутон, Церера, Эрида, Макемаке, Хаумеа — сферические, но не расчистили свою орбиту (классификация МАС 2006).</p>`
+},
+{
+  n: 20,
+  math: "Дифференциал функции. Его геометрический смысл.",
+  phys: "Размеры, масса, периоды обращения астероидов. Особенности орбит. Наиболее интересные астероиды.",
+  mathAns: `<p><strong>Дифференциал функции</strong> y = f(x) — линейная часть приращения функции:</p>
+<span class="formula">Δy = f'(x)·Δx + ο(Δx)  ⟹  dy = f'(x)·dx</span>
+<p>Здесь dx = Δx — произвольное приращение аргумента (не обязательно малое).</p>
+<p><strong>Геометрический смысл:</strong> dy — приращение ординаты касательной к графику при переходе от x до x + dx. Это линейное приближение Δy ≈ dy при малых dx.</p>
+<p><strong>Инвариантность формы дифференциала:</strong> dy = f'(u)·du как при u = x (u — независимая переменная), так и при u = φ(x) (u — функция). Это позволяет применять формулы таблицы интегралов «по умолчанию».</p>
+<p><strong>Применение (приближённые вычисления):</strong></p>
+<span class="formula">f(x₀ + Δx) ≈ f(x₀) + f'(x₀)·Δx</span>
+<p><strong>Примеры:</strong></p>
+<ul class="ans-list">
+  <li>√(1,02) ≈ 1 + (0,02)/2 = 1,01 (точно 1,00995…)</li>
+  <li>sin(31°) = sin(30° + 1°) ≈ sin30° + cos30°·(π/180) ≈ 0,515</li>
+</ul>
+<p><strong>Относительная погрешность:</strong> δy ≈ |dy/y| · 100%.</p>`,
+  physAns: `<p><strong>Астероиды</strong> — малые тела Солнечной системы, в основном расположенные в главном поясе астероидов (2,2–3,3 а.е.). Общее число известных: >1,3 млн. Суммарная масса пояса ≈ 4% массы Луны.</p>
+<p><strong>Размеры и масса:</strong> диаметр от нескольких метров до ~950 км (Церера). Большинство неправильной формы; только Церера почти сферическая. Плотность 1,3–3,5 г/см³.</p>
+<p><strong>Периоды обращения:</strong> 3–6 лет (большинство главного пояса). Зависят от большой полуоси по 3-му закону Кеплера: T² ~ a³.</p>
+<p><strong>Особенности орбит:</strong></p>
+<ul class="ans-list">
+  <li>Орбитальный резонанс с Юпитером создаёт «пробелы Кирквуда» (при T_аст/T_Юп = 1/3, 2/5, 3/7 и т.д.)</li>
+  <li>Семейства Хильды, троянцы Юпитера (в точках Лагранжа L4, L5)</li>
+  <li>Объекты, сближающиеся с Землёй (NEA): Аполлон, Атон, Амур — потенциально опасные</li>
+</ul>
+<p><strong>Наиболее интересные астероиды:</strong></p>
+<ul class="ans-list">
+  <li><strong>Церера</strong> — крупнейшая, карликовая планета, исследована аппаратом Dawn (2015); солёная вода в кратерах</li>
+  <li><strong>Апофис</strong> — пройдёт на ~31 000 км от Земли в 2029 г. (видно невооружённым глазом)</li>
+  <li><strong>Итокава, Рюгу, Бенну</strong> — исследованы японскими Hayabusa и американским OSIRIS-REx; образцы доставлены на Землю</li>
+</ul>`
+},
+{
+  n: 21,
+  math: "Двойные интегралы, их свойства. Вычисление двойного интеграла в прямоугольных координатах.",
+  phys: "Краткопериодические и долгопериодические кометы. Строение комет: ядро, голова и хвост. Механизм свечения комет.",
+  mathAns: `<p><strong>Двойной интеграл:</strong> обобщение определённого интеграла на двумерную область D ⊂ ℝ². Для f(x,y), интегрируемой на D:</p>
+<span class="formula">∬_D f(x,y)·dA = lim(λ→0) Σ f(ξᵢ,ηᵢ)·ΔSᵢ</span>
+<p><strong>Физический смысл:</strong> если f = ρ(x,y) — поверхностная плотность, то ∬ρ·dA = масса; если f = 1 → ∬dA = площадь D.</p>
+<p><strong>Свойства:</strong></p>
+<ul class="ans-list">
+  <li>Линейность: ∬(αf+βg)dA = α∬f·dA + β∬g·dA</li>
+  <li>Аддитивность по области: D = D₁ ∪ D₂ (непересекающиеся) → ∬_D = ∬_D₁ + ∬_D₂</li>
+  <li>Если f ≥ 0 на D, то ∬f·dA ≥ 0; оценка: m·S ≤ ∬f·dA ≤ M·S</li>
+</ul>
+<p><strong>Вычисление в прямоугольных координатах (прямоугольник D = [a,b]×[c,d]):</strong></p>
+<span class="formula">∬_D f(x,y)·dA = ∫(a до b)[∫(c до d) f(x,y)·dy]·dx = ∫(c до d)[∫(a до b) f(x,y)·dx]·dy</span>
+<p><strong>Для нерегулярной области</strong> (x ∈ [a,b], y₁(x) ≤ y ≤ y₂(x)):
+<span class="formula">∬_D f·dA = ∫(a до b)·dx ∫(y₁(x) до y₂(x)) f(x,y)·dy</span></p>`,
+  physAns: `<p><strong>Кометы</strong> — малые тела Солнечной системы, образующие при сближении с Солнцем видимую атмосферу и хвост.</p>
+<p><strong>Классификация по периоду:</strong></p>
+<ul class="ans-list">
+  <li><strong>Краткопериодические</strong> (P < 200 лет): орбиты вытянуты, афелий в поясе Койпера; источник — пояс Койпера (30–50 а.е.). Пример: комета Галлея T ≈ 75–76 лет (последний перигелий 1986, следующий ~2061)</li>
+  <li><strong>Долгопериодические</strong> (P > 200 лет — тысячи лет): источник — облако Оорта (до 100 000 а.е.); орбиты произвольно ориентированы</li>
+</ul>
+<p><strong>Строение кометы:</strong></p>
+<ul class="ans-list">
+  <li><strong>Ядро</strong>: «грязный снег» (H₂O, CO₂, NH₃, пыль); d = 1–50 км; при сближении с Солнцем сублимирует — испаряется</li>
+  <li><strong>Кома (голова)</strong>: газово-пылевая оболочка вокруг ядра, d = 10³–10⁶ км</li>
+  <li><strong>Хвост</strong>: направлен от Солнца; тип I — ионный (давление солнечного ветра, прямой); тип II — пылевой (световое давление, изогнутый)</li>
+</ul>
+<p><strong>Механизм свечения:</strong> флуоресценция (поглощение УФ-излучения Солнца и переизлучение в видимом диапазоне); рассеяние солнечного света на пыли. Ядро тёмное, отражает лишь ~4% света.</p>`
+},
+{
+  n: 22,
+  math: "Повторные интегралы. Сведение двойных интегралов к повторным.",
+  phys: "Распад комет и хвостов комет. Наиболее интересные кометы. Гипотеза о происхождении комет.",
+  mathAns: `<p><strong>Повторный интеграл</strong> — двукратное интегрирование: сначала по одной переменной, затем по другой. Обозначения:</p>
+<span class="formula">∫(a до b)dx ∫(φ₁(x) до φ₂(x)) f(x,y)·dy</span>
+<p><strong>Теорема Фубини:</strong> если f непрерывна на D, то двойной интеграл равен повторному (в любом порядке):</p>
+<span class="formula">∬_D f·dA = ∫(a до b)[∫(φ₁(x) до φ₂(x)) f·dy]dx = ∫(c до d)[∫(ψ₁(y) до ψ₂(y)) f·dx]dy</span>
+<p><strong>Практический алгоритм:</strong></p>
+<ul class="ans-list">
+  <li>Нарисовать область D; определить пределы интегрирования</li>
+  <li>Выбрать порядок (по y или по x) — тот, что даёт более простые пределы</li>
+  <li>Вычислить внутренний интеграл (по одной переменной, другая — параметр)</li>
+  <li>Вычислить внешний интеграл</li>
+</ul>
+<p><strong>Пример:</strong> ∬_D x·y·dA, D: 0 ≤ x ≤ 1, 0 ≤ y ≤ x²:
+<span class="formula">∫₀¹ x·dx ∫₀^(x²) y·dy = ∫₀¹ x·[y²/2]₀^(x²)·dx = ∫₀¹ x·x⁴/2·dx = (1/2)·x⁶/6|₀¹ = 1/12</span></p>`,
+  physAns: `<p><strong>Распад комет</strong> происходит при прохождении вблизи Солнца или планет-гигантов:</p>
+<ul class="ans-list">
+  <li><strong>Приливное разрушение:</strong> комета Шумейкер–Леви 9 в 1992 г. прошла через предел Роша Юпитера → разделилась на 21 фрагмент; в 1994 г. все врезались в Юпитер (первое наблюдение столкновения тел СС)</li>
+  <li><strong>Постепенное испарение:</strong> каждое прохождение у Солнца уменьшает ядро на 1–10%</li>
+  <li><strong>Метеорные потоки:</strong> вдоль орбиты кометы остаётся пылевой след; Земля пересекает его → метеорный дождь. Персеиды ← комета Свифт-Татл; Леониды ← Темпель-Тутль</li>
+</ul>
+<p><strong>Наиболее интересные кометы:</strong></p>
+<ul class="ans-list">
+  <li><strong>Галлея</strong> — известна с 240 г. до н.э.; исследована аппаратом Джотто в 1986 г.</li>
+  <li><strong>Хейла–Боппа</strong> (1997): самая яркая в XX в., наблюдалась невооружённым глазом ~18 мес</li>
+  <li><strong>67P/Чурюмов–Герасименко</strong>: аппарат Rosetta (ЕКА) вышел на орбиту в 2014 г., зонд Фила совершил посадку — изучение состава ядра</li>
+</ul>
+<p><strong>Происхождение комет (гипотезы):</strong></p>
+<ul class="ans-list">
+  <li><strong>Облако Оорта</strong> (Ян Оорт, 1950): сферическое облако из 10¹¹–10¹² ядер на расстоянии 2 000–200 000 а.е.; периодически возмущается проходящими звёздами → кометы падают к Солнцу</li>
+  <li><strong>Пояс Койпера</strong> (за Нептуном): источник краткопериодических комет</li>
+</ul>`
+},
+{
+  n: 23,
+  math: "Несобственные интегралы. Сходящийся и расходящийся несобственный интеграл.",
+  phys: "Вращение небесной сферы на различных широтах. Эклиптическая система координат. Символика планет.",
+  mathAns: `<p><strong>Несобственный интеграл I рода</strong> — на бесконечном промежутке:</p>
+<span class="formula">∫(a до +∞) f(x)·dx = lim(b→+∞) ∫(a до b) f(x)·dx</span>
+<p>Аналогично ∫(−∞ до a) и ∫(−∞ до +∞) = ∫(−∞ до c) + ∫(c до +∞).</p>
+<p><strong>Несобственный интеграл II рода</strong> — с разрывом подынтегральной функции в точке c ∈ [a,b]:</p>
+<span class="formula">∫(a до b) f(x)·dx = lim(ε→0+) ∫(a до b−ε) f(x)·dx   (c = b)</span>
+<p>Интеграл <strong>сходится</strong>, если предел конечен; <strong>расходится</strong> — если бесконечен или не существует.</p>
+<p><strong>Признаки сходимости</strong> (для неотрицательных f):</p>
+<ul class="ans-list">
+  <li><strong>Признак сравнения:</strong> 0 ≤ f ≤ g; ∫g сходится ⟹ ∫f сходится; ∫f расходится ⟹ ∫g расходится</li>
+  <li><strong>Предельный признак:</strong> lim f/g = k (0 < k < ∞) ⟹ ∫f и ∫g сходятся или расходятся одновременно</li>
+  <li><strong>Эталонные интегралы:</strong> ∫(1→∞) dx/xᵖ сходится при p > 1; ∫(0→1) dx/xᵖ сходится при p < 1</li>
+</ul>
+<p><strong>Пример:</strong> ∫(1→∞) dx/x² = [−1/x]₁^∞ = 0−(−1) = 1 (сходится); ∫(1→∞) dx/x = ln x|₁^∞ = ∞ (расходится).</p>`,
+  physAns: `<p><strong>Вращение небесной сферы на различных широтах:</strong></p>
+<ul class="ans-list">
+  <li><strong>Северный полюс (φ = 90°N):</strong> ось мира вертикальна; звёзды движутся горизонтально, Солнце не заходит полгода / не поднимается полгода</li>
+  <li><strong>Экватор (φ = 0°):</strong> ось мира горизонтальна; все звёзды восходят и заходят; Солнце дважды в год в зените</li>
+  <li><strong>Средние широты (Казахстан, φ ≈ 42°–55°N):</strong> ось мира наклонена под углом φ; есть приполярные незаходящие звёзды (δ > 90°−φ) и невосходящие (δ < φ−90°)</li>
+</ul>
+<p><strong>Эклиптическая система координат:</strong></p>
+<ul class="ans-list">
+  <li><strong>Эклиптическая широта β</strong>: угол от плоскости эклиптики (±90°)</li>
+  <li><strong>Эклиптическая долгота λ</strong>: от точки весеннего равноденствия вдоль эклиптики (0°…360°)</li>
+</ul>
+<p>Удобна для описания положения тел Солнечной системы (планет, комет).</p>
+<p><strong>Символика планет (исторически):</strong></p>
+<ul class="ans-list">
+  <li>☉ Солнце, ☽ Луна, ♂ Марс, ♀ Венера, ☿ Меркурий, ♃ Юпитер, ♄ Сатурн, ♅ Уран, ♆ Нептун, ⛢ Плутон</li>
+</ul>`
+},
+{
+  n: 24,
+  math: "Метод подстановки и интегрирования по частям в определённом интеграле.",
+  phys: "Поясное и декретное время. Всемирное время. Атомный стандарт времени. Местное время и долгота.",
+  mathAns: `<p><strong>Метод подстановки в определённом интеграле:</strong></p>
+<p>Пусть x = φ(t), dx = φ'(t)·dt; при x = a → t = α, при x = b → t = β:</p>
+<span class="formula">∫(a до b) f(x)·dx = ∫(α до β) f(φ(t))·φ'(t)·dt</span>
+<p>Важно: при замене переменной пересчитываются пределы (не нужно возвращаться к x).</p>
+<p><strong>Пример:</strong> ∫(0 до 1) x·e^(x²)·dx; t = x², dt = 2x·dx:
+<span class="formula">= (1/2)∫(0 до 1) eᵗ·dt = (1/2)[eᵗ]₀¹ = (e−1)/2</span></p>
+<p><strong>Интегрирование по частям в определённом интеграле:</strong></p>
+<span class="formula">∫(a до b) u·dv = [u·v]_(a до b) − ∫(a до b) v·du</span>
+<p><strong>Пример:</strong> ∫(0 до π) x·sin x·dx; u = x, dv = sin x·dx; v = −cos x:
+<span class="formula">= [−x·cos x]₀^π + ∫₀^π cos x·dx = π + [sin x]₀^π = π + 0 = π</span></p>
+<p><strong>Правило выбора u (ЛАТЕ):</strong> Логарифм, Алгебра (степень), Тригонометрия, Экспонента — берём u в порядке приоритета слева направо.</p>`,
+  physAns: `<p><strong>Местное солнечное время</strong> зависит от географической долготы λ: разница 1 ч на каждые 15° долготы.</p>
+<p><strong>Поясное время</strong> (система, введена с 1884 г.): Земля разделена на 24 часовых пояса по 15° долготы. Поясное время = Всемирное время + номер пояса. Казахстан находится в UTC+5 (западная часть) и UTC+6 (большинство территории, единое с 2004 г. — весь Казахстан UTC+5).</p>
+<p><strong>Декретное время</strong> — поправка к поясному, вводимая государством в административном порядке. В СССР в 1930 г. время было переведено на 1 ч вперёд (декрет); стрелки не переводились обратно. Казахстан с 2024 г. отменил переход на летнее время — UTC+5 круглый год.</p>
+<p><strong>Всемирное время (UT)</strong> — среднее солнечное время на меридиане Гринвича (λ = 0°). UT1 — астрономическое; UTC — атомное с секундами координации (leap seconds).</p>
+<p><strong>Атомный стандарт времени:</strong> основан на частоте излучения атомов цезия-133 (9 192 631 770 Гц = 1 с СИ). Погрешность атомных часов: ~10⁻¹⁵ с/с. TAI (Международное атомное время); UTC = TAI − (число секунд координации).</p>
+<p><strong>Связь местного времени и долготы:</strong>
+<span class="formula">T_мест = T_UT + λ/15°  (λ в градусах, T в часах)</span></p>`
+},
+{
+  n: 25,
+  math: "Основные теоремы дифференциального исчисления: теорема Ферма, Ролля, Коши, Лагранжа.",
+  phys: "Развитие астрономии в Средней Азии. Работы Бируни и Улугбека.",
+  mathAns: `<p><strong>Теорема Ферма:</strong> Если f определена на (a,b), достигает экстремума в точке x₀ ∈ (a,b) и дифференцируема в x₀, то f'(x₀) = 0.</p>
+<p>Смысл: в точке внутреннего экстремума касательная горизонтальна.</p>
+<p><strong>Теорема Ролля:</strong> Если f непрерывна на [a,b], дифференцируема на (a,b) и f(a) = f(b), то существует c ∈ (a,b): f'(c) = 0.</p>
+<p>Геометрически: если концы кривой на одном уровне, то где-то есть горизонтальная касательная.</p>
+<p><strong>Теорема Лагранжа (о среднем значении):</strong> Если f непрерывна на [a,b] и дифференцируема на (a,b), то существует c ∈ (a,b):</p>
+<span class="formula">f'(c) = (f(b) − f(a)) / (b − a)  или  f(b) − f(a) = f'(c)·(b − a)</span>
+<p>Смысл: где-то наклон касательной равен наклону секущей через (a,f(a)) и (b,f(b)). Следствие: если f' = 0 на (a,b) → f = const.</p>
+<p><strong>Теорема Коши (обобщённая):</strong> Если f, g непрерывны на [a,b], дифференцируемы на (a,b) и g'(x) ≠ 0, то существует c ∈ (a,b):</p>
+<span class="formula">(f(b) − f(a)) / (g(b) − g(a)) = f'(c) / g'(c)</span>
+<p>При g(x) = x → теорема Лагранжа. Применяется для доказательства правила Лопиталя.</p>`,
+  physAns: `<p><strong>Средняя Азия</strong> — один из мировых центров развития астрономии в IX–XV вв. Тесно связана с историей Казахстана и тюркских народов.</p>
+<p><strong>Абу Рейхан Бируни (973–1048)</strong> — уроженец Хорезма (современный Узбекистан), один из величайших учёных Средневековья:</p>
+<ul class="ans-list">
+  <li>Вычислил радиус Земли методом наблюдения горизонта с горы: R_Земли ≈ 6339,6 км (современное значение ≈ 6371 км — точность <1%)</li>
+  <li>Высказывал идею о вращении Земли вокруг Солнца задолго до Коперника</li>
+  <li>Составил звёздные каталоги, таблицы географических координат</li>
+  <li>Трактат «Канон Масуда» — энциклопедия астрономии и математики</li>
+  <li>Разработал методы определения широты и долготы по астрономическим наблюдениям</li>
+</ul>
+<p><strong>Улугбек (1394–1449)</strong> — тимуридский правитель, построил самую точную обсерваторию Средневековья в Самарканде:</p>
+<ul class="ans-list">
+  <li>Секстант диаметром ~40 м (самый большой в мире на тот момент)</li>
+  <li>Составил «Зидж-и-Гурагани» — каталог 1018 звёзд с точностью угловых секунд</li>
+  <li>Уточнил длину звёздного года: 365 д 5 ч 49 мин 15 с (погрешность ~58 с)</li>
+  <li>Определил наклон плоскости эклиптики: 23°30'17" (погрешность ~32")</li>
+  <li>Его «Зидж» использовался европейскими астрономами ещё в XVII в.</li>
+</ul>
+<p>Эти учёные заложили основы точной астрометрии, геодезии и тригонометрической астрономии, которые позволили последующим поколениям создать гелиоцентрическую систему мира.</p>`
+}
+];
+
+// ──────────────────────────────────────────────
+// RENDER SIDEBAR
+// ──────────────────────────────────────────────
+const sbList = document.getElementById('sidebar-list');
+tickets.forEach(t => {
+  const a = document.createElement('a');
+  a.href = `#ticket-${t.n}`;
+  a.className = 'sb-item';
+  a.dataset.id = t.n;
+  a.innerHTML = `<span class="sb-num">${String(t.n).padStart(2,'0')}</span><span class="sb-title">${t.math.substring(0,55)}…</span>`;
+  a.addEventListener('click', e => {
+    closeMobileSidebar();
+    document.querySelectorAll('.sb-item').forEach(el => el.classList.remove('active'));
+    a.classList.add('active');
+  });
+  sbList.appendChild(a);
+});
+
+// ──────────────────────────────────────────────
+// RENDER TICKETS
+// ──────────────────────────────────────────────
+const container = document.getElementById('tickets-container');
+tickets.forEach(t => {
+  const div = document.createElement('div');
+  div.className = 'ticket';
+  div.id = `ticket-${t.n}`;
+  div.innerHTML = `
+    <div class="ticket-header" onclick="toggleTicket(this)" role="button" tabindex="0" aria-expanded="false">
+      <span class="ticket-badge">Билет ${t.n}</span>
+      <span class="ticket-title">${t.math}</span>
+      <span class="ticket-chevron">▾</span>
+    </div>
+    <div class="ticket-body">
+      <div class="q-block">
+        <div class="q-label math">▸ Математика</div>
+        <div class="q-question">${t.math}</div>
+        <div class="q-answer">${t.mathAns}</div>
+      </div>
+      <div class="q-block ${t.n >= 11 ? 'astro' : 'physics'}">
+        <div class="q-label ${t.n >= 11 ? 'astro' : 'physics'}">▸ ${t.n >= 11 ? 'Астрономия' : 'Физика'}</div>
+        <div class="q-question">${t.phys}</div>
+        <div class="q-answer">${t.physAns}</div>
+      </div>
+    </div>`;
+  container.appendChild(div);
+});
+
+// ──────────────────────────────────────────────
+// TOGGLE TICKET
+// ──────────────────────────────────────────────
+function toggleTicket(header) {
+  const ticket = header.parentElement;
+  const isOpen = ticket.classList.toggle('open');
+  header.setAttribute('aria-expanded', isOpen);
+  if (isOpen) {
+    const id = ticket.id.replace('ticket-','');
+    document.querySelectorAll('.sb-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.id == id);
+    });
+  }
+}
+
+// ──────────────────────────────────────────────
+// SIDEBAR TOGGLE (desktop)
+// ──────────────────────────────────────────────
+let sidebarCollapsed = false;
+function toggleSidebar() {
+  if (window.innerWidth <= 768) return;
+  sidebarCollapsed = !sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed', sidebarCollapsed);
+}
+
+// ──────────────────────────────────────────────
+// MOBILE SIDEBAR
+// ──────────────────────────────────────────────
+function openMobileSidebar() {
+  document.getElementById('sidebar').classList.add('mobile-open');
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileSidebar() {
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ──────────────────────────────────────────────
+// INTERSECTION OBSERVER — highlight sidebar
+// ──────────────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id.replace('ticket-','');
+      document.querySelectorAll('.sb-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.id == id);
+      });
+    }
+  });
+}, { threshold: 0.25 });
+
+document.querySelectorAll('.ticket').forEach(t => io.observe(t));
+
+// keyboard accessibility
+document.querySelectorAll('.ticket-header').forEach(h => {
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTicket(h); } });
+});
+</script>
+</body>
+</html>
